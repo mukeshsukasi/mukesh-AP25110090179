@@ -1,0 +1,41 @@
+#include <stdio.h>
+
+int main()
+{
+    float basic_salary, gross_salary, netmonthly_salary;
+    float hra_percent, da_percent, tax_percent;
+    float hra, da, tax, res;
+
+    printf("enter your basic salary:");
+    scanf("%f", &basic_salary);
+
+    printf("enter HRA percentage:\n");
+    scanf("%f", &hra_percent);
+
+    printf("enter DA percentage:\n");
+    scanf("%f", &da_percent);
+
+    printf("enter tax percentage:\n");
+    scanf("%f", &tax_percent);
+
+    hra = hra_percent / 100 * basic_salary;
+    da = da_percent / 100 * basic_salary;
+    tax = tax_percent / 100 * basic_salary;
+
+    gross_salary = basic_salary + hra + da;
+
+    printf("HRA is %f\n", hra);
+    printf("DA is %f\n", da);
+    printf("Tax is %f\n", tax);
+    printf("Gross salary is %f\n", gross_salary);
+
+    res = gross_salary - tax;
+
+    printf("Net yearly salary is %f\n", res);
+
+    netmonthly_salary = res / 12;
+
+    printf("Net monthly salary is %f\n", netmonthly_salary);
+
+    return 0;
+}
